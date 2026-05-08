@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specialists | eDOC24</title>
+
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Blocks CSS-->   
+    <link rel="stylesheet" href="./partials/blocks.css">
+
+    <!-- Main CSS-->
+    <link rel="stylesheet" href="./css/main.css">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="nav-bar"></header>
+
+    <!-- Content -->
+    <main class="doc-content">
+
+        <div class="doc-table-container"></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer></footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <!-- Blocks JS -->
+    <script src="./partials/blocks.js"></script>
+
+    <!-- Data JS -->
+    <script src="./js/data.js"></script>
+
+    <script>
+        // DOM elements
+        const docTableContainer = document.querySelector('.doc-table-container');
+
+        // Loop doctor list array
+        docList.forEach(doc => {
+            let spec = doc.position.toLowerCase();
+
+            let relDocTable;
+
+            if(!isDocTableEXists(spec)) {
+                relDocTable = createDocTable(spec);
+                relDocTable.innerHTML += makeDocTableInnerHTML(doc)
+                docTableContainer.appendChild(relDocTable)
+            }else {
+                relDocTable = document.querySelector('.doc-table-' + spec);
+                relDocTable.innerHTML += makeDocTableInnerHTML(doc)    
+            }
+
+        });
+
+        // Check if doc table exists
+        function isDocTableEXists(spec) {
+            if(document.querySelector('.doc-table-' + spec)) {
+                return true;
+            }else {
+                return false;
+            }
+        }
+
+        // Create doc table
+        function createDocTable(spec) {
+            const newDocTable = document.createElement('table');
+            newDocTable.classList.add('doc-table');
+            newDocTable.classList.add('doc-table-' + spec);
+            newDocTable.setAttribute('id', 'doc-table-' + spec);
+
+            const specHead = document.createElement('thead');
+            specHead.innerHTML = `
+                <tr>
+                    <th class="spec-head" colspan="3">${spec + 's'}</th>
+                </tr>
+            `;
+
+            newDocTable.appendChild(specHead);
+
+            return newDocTable;
+        }
+
+        // Make inner HTML of doc table
+        function makeDocTableInnerHTML(doc) {
+            return `
+            <tbody class="doc-tbody">
+            <tr>
+            <th>Name</th>
+            <td colspan="2">${doc.name}</td>
+            </tr>
+
+            <tr>
+                <th>Reg</th>
+                <td colspan="2">${doc.reg}</td>
+            </tr>
+
+            <tr>
+                <th>Specialization</th>
+                <td colspan="2">${doc.specialization}</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td class="${doc.availability? 'available-true' : 'available-false'}"">${doc.availability? 'Available' : 'Unavailable'}</td>
+                <td><button class="channel-btn ex-btn ${doc.availability? 'green channel-true': 'gray channel-false'}" onclick="fillAppointment('${doc.reg}')" ${!doc.availability? 'disabled': ''}>Channel</button></td>
+            </tr>
+            </tbody>
+            `;
+        }
+
+
+        function fillAppointment(reg) {
+            sessionStorage.setItem('reg', reg.toString());
+            redirectToPage('appointments.html');
+        }
+    </script>
+
+    <script>
+        // Scroll to table
+        document.addEventListener("DOMContentLoaded", function() {
+            function adjustScrollPosition() {
+                var headerHeight = document.querySelector('.nav-bar').offsetHeight;
+                if (window.location.hash) {
+                    var element = document.querySelector(window.location.hash);
+                    if (element) {
+                        var elementPosition = element.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        window.scrollTo({
+                            top: elementPosition,
+                            behavior: 'auto'
+                            // behavior: 'smoooth'
+                        });
+                    }
+                }
+            }
+
+            window.addEventListener("hashchange", adjustScrollPosition);
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var targetId = this.getAttribute('href');
+                    var targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        var headerHeight = document.querySelector('.nav-bar').offsetHeight;
+                        var targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        window.history.pushState(null, null, targetId);
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'auto'
+                        });
+                    }
+                });
+            });
+
+            setTimeout(adjustScrollPosition, 100);
+        });
+    </script>
+
+</body>
+</html>

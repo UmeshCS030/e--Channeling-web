@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to eDOC24</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Blocks CSS-->   
+    <link rel="stylesheet" href="./partials/blocks.css">
+
+    <!-- Main CSS-->
+    <link rel="stylesheet" href="./css/main.css">
+    <!-- Animation CSS  -->
+    <link rel="stylesheet" href="./css/animations.css">
+    <!-- Slick CSS -->
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/jquery.slick/1.3.11/slick.css"/>
+
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="nav-bar"></div>
+
+    <!-- Header -->
+    <header class="hero">
+
+        <div class="hero-left">
+            <h1>We Care About Your Health</h1>
+            <p>Welcome to the eChannelling, Sri Lanka's leading private healthcare provider. Our platform ensures seamless access to compassionate and innovative healthcare services, reflecting our unwavering commitment to outstanding patient outcomes. Trust us to connect you with top-tier medical professionals and facilities, dedicated to delivering exceptional care.</p>
+
+            <div class="hero-btn-section">
+                <button class="ex-btn blue" onclick="redirectToPage('contact-us.html');">Contact Us</button>
+                <button class="ex-btn green" onclick="redirectToPage('#specialists');">Find a Specialist</button>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <h5 class="hotline">1212 HOTLINE 24×7</h5>
+            <img src="./img/nurse-homepage.webp" alt=" A nurse taking notes">
+        </div>
+
+    </header>
+
+    <!-- Channel-Your-Doctor-Now Section -->
+    <section class="channel-doctor-banner">
+
+        <div class="img-container">
+            <div class="mask"></div>
+        </div>
+
+        <div class="content-container">
+            <h2>Channel Your Doctor Now!</h2>
+            <button class="ex-btn green" onclick="redirectToPage('appointments.html');">Make an Appointment</button>
+        </div>
+        
+    </section>
+
+    <!-- Banner Ads -->
+    <div class="banner-ad-container">
+        <span class="banner-arrow prev">&lt;</span>
+        <span class="banner-arrow next">&gt;</span>
+
+        <div class="banner-ads ad-fade">
+
+            <div class="ad-download-app">
+                <h6>Download Our App for Quick Access to Services</h6>
+                <div class="ad-download-app-row">
+                    <span>eDOC24 Mobile App</span>
+                    <button class="ex-btn white" onclick="redirectToPage('download-app.html');">Download</button>
+                </div>
+            </div>
+
+            <div class="ad-sign-up">
+                <h6>Experience Seamless Healthcare Access</h6>
+                <div class="ad-sign-up-row">
+                    <span>eDOC24 Account</span>
+                    <button class="ex-btn white" onclick="redirectToPage('signup.html');">Sign Up</button>
+                </div>
+            </div>
+    
+        </div>
+
+    </div>
+
+    <!-- Specialists Section -->
+    <section class="sector spe" id="specialists">
+        
+        <h3 class="sector-title">Specialists</h3>
+        <div class="spe-card-container"></div>
+
+    </section>
+
+    <!-- Services Section -->
+    <section class="sector ser" id="services" >
+
+        <h3 class="sector-title">Services</h3>
+        <div class="ser-card-container"></div>
+
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="sector fac">
+        <h3 class="sector-title">Facilities</h3>
+
+        <p class="fac-description">Our hospital is equipped with a highly skilled team of doctors, a network of well-stocked pharmacies, and a dedicated nursing staff, all working in harmony to provide comprehensive healthcare services. The facility also includes several specialized departments, each focused on delivering advanced medical treatments. Together, these resources ensure that patients receive high-quality care tailored to their specific needs, whether it's a routine check-up or specialized treatment.</p>
+
+        <div class="fac-stripe">
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="20">0</span></span>
+                <span class="fac-box-text">Specialists</span>
+            </div>
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="80">0</span></span>
+                <span class="fac-box-text">Nursing Staff</span>
+            </div>
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="3">0</span></span>
+                <span class="fac-box-text">Pharmacies</span>
+            </div>
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="15">0</span></span>
+                <span class="fac-box-text">Labs</span>
+            </div>
+        </div>
+
+        <p class="fac-description">Every day, our hospital efficiently manages a high volume of patient admissions, generating detailed medical reports that support accurate diagnoses and effective treatment plans. Our eChannelling system facilitates the scheduling of numerous appointments, ensuring that patients can easily access the care they need. Additionally, our pharmacies are busy filling prescriptions, and our labs are conducting a multitude of tests, all contributing to a seamless and effective healthcare delivery process.
+        </p>
+
+        <div class="fac-stripe">
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="80">0</span></span>
+                <span class="fac-box-text">Daily Appointments</span>
+            </div>
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="60">0</span></span>
+                <span class="fac-box-text">Daily Lab Tests</span>
+            </div>
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="10">0</span></span>
+                <span class="fac-box-text">Daily Surgeries</span>
+            </div>
+            <div class="fac-box">
+                <span class="fac-box-num">+<span class="counter" data-count="90">0</span></span>
+                <span class="fac-box-text">Daily Prescriptions</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Join as a Specialist Section -->
+    <section class="join-us">
+        <h6>Are You a Specialist? Join Our eChannelling Network!</h6>
+
+        <p>Are you a healthcare professional seeking to expand your reach and connect with more patients? Join our platform and become part of a community dedicated to providing accessible and convenient healthcare services.</p>
+
+        <button class="ex-btn purple" onclick="redirectToPage('register-as-doctor.html');">Register As a Specialist</button>
+    </section>
+
+    <!-- Footer -->
+    <footer></footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <!-- Blocks JS -->
+    <script src="./partials/blocks.js"></script>
+
+    <!-- Data JS -->
+    <script src="./js/data.js"></script>
+
+    <!-- Main JS -->
+    <script src="./js/main.js"></script>
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Slick JS-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- Slick Slider -->
+    <script type="text/javascript">
+        $(document).ready(function(){       
+            $('.ad-fade').slick({
+                dots: true,
+                infinite: true,
+                speed: 700,
+                autoplay: true,
+                autoplaySpeed: 2000,
+                arrows: true,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                prevArrow: $('.prev'),
+                nextArrow: $('.next'),
+            });
+        });
+    </script>
+
+    <!-- Animations on scroll -->
+    <script>
+        $(document).ready(function() {
+            function isElementInViewport(el) {
+                var rect = el.getBoundingClientRect();
+                return (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+            }
+
+            // Counter animations
+            function animateCounter($element) {
+                var countTo = $element.data('count');
+                $({ countNum: $element.text() }).animate({
+                    countNum: countTo
+                },
+                {
+                    duration: 1000,
+                    easing: 'swing',
+                    step: function() {
+                        $element.text(Math.floor(this.countNum));
+                    },
+                    complete: function() {
+                        $element.text(this.countNum);
+                    }
+                });
+            }
+
+            function checkCounters() {
+                $('.counter').each(function() {
+                    var $element = $(this);
+                    if (isElementInViewport(this) && !$element.hasClass('counted')) {
+                        $element.addClass('counted');
+                        animateCounter($element);
+                    }
+                });
+            }
+
+
+            // Services card animation
+            const serviceDiv = $('#services');
+            function checkServices() {
+                $('#services').each(function() {
+                    var $element = $(this);
+                    if (isElementInViewport(this)) {
+                        serviceDiv[0].className = 'sector ser ser-anime';
+                    }
+                });
+            }
+
+            $(window).on('scroll', checkCounters);
+            $(window).on('load', checkCounters);
+
+            $(window).on('scroll', checkServices);
+            $(window).on('load', checkServices);
+
+        });
+    </script>
+
+</body>
+</html>

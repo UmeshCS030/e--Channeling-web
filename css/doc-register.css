@@ -1,0 +1,174 @@
+body{
+    background-image: linear-gradient(to right, #f3fff5, #e4eeff);
+}
+
+.r-hero-1{
+    font-family: Poppins;
+    text-align: center;
+    margin: 3%;
+    padding: 2%;
+}
+
+.r-title{
+    margin-bottom: 2%;
+    color: #396CCD;
+    font-weight: var(--fw-semi-bold);
+}
+
+.r-title span{
+    color: #00BF63;
+    font-weight: 300;
+}
+
+.r-hero-1 p{
+    padding: 0 5%;
+    font-weight: var(--fw-medium);
+    font-size: 1.2rem;
+}
+
+.r-img img{
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+}
+
+.no-padding{
+
+    padding: 0;
+    margin: auto;
+}
+
+/* form section  */
+
+.r-form{
+    background-color: rgb(255, 255, 255);
+    border-radius: 2.5rem;
+}
+
+#r-signup{
+    padding: 2% 3%;
+    font-family: Poppins;
+    margin-bottom: 5%;
+}
+
+#r-signup h3{
+    text-align: center;
+    margin-top: 3%;
+    margin-bottom: 0;
+    color: #396CCD;
+    font-weight: 500 ;
+}
+
+#r-signup p{
+    text-align: center;
+    font-weight: 500;
+    opacity: 50%;
+}
+
+.form-control{
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+#r-signup ::placeholder{
+    font-style: italic;
+    opacity: 70%;
+    font-weight: 400;
+}
+
+#r-signup label{
+    font-weight: 400;
+}
+
+#r-signup .box:hover{
+    border: #396CCD solid 2px;
+}
+
+/* validation  */
+
+.form-fields{
+    margin: 0;
+}
+
+small{
+    margin: 0;
+    padding: 0% 1% 0% 0%;
+}
+
+.form-fields.error small{
+    color: red;
+    opacity: 70%;
+    font-family:  Calibri;
+}
+
+.form-fields.error input{
+    border: 2px solid  #FFA27F;  
+}
+
+.form-fields.success input{
+    border: 2px solid #2ecc71;  
+}
+
+i{
+    margin: 0;
+    padding: 0;
+}
+
+i svg{
+    fill: #FA7070;
+    margin: 0;
+    padding: 0;
+    width: 3%;
+}
+
+.hide-text small{
+    visibility: hidden;
+}
+
+.hide-text i{
+    visibility: hidden;
+}
+
+/* ------- carousel -------- */
+
+hr{
+    margin: 3% 5%;
+    border: black solid 2px;
+}
+
+#carousel-title{
+    margin: 2%;
+    font-size: 2.3rem;
+}
+
+.carousel-container {
+    padding: 3%;
+    margin: 2%;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(to right, #007DB2, #00BF63);
+  }
+  
+.carousel-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Poppins;
+    color: white;
+}
+
+.carousel-slide h1{
+    margin: 2%;
+    font-weight: 600;
+}
+
+.carousel-slide p{
+    font-size: 1.3rem;
+    font-weight: 300;
+}
+
+
+
+  
